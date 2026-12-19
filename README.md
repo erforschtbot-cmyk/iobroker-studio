@@ -8,7 +8,7 @@ Professionelles Windows-Desktop-Werkzeug zur Wartung entfernter ioBroker-Install
 über SSH: Backup/Restore, Checkpoints, Reparatur/Upgrade, Systemdiagnose,
 Image-/Neuinstallation und ein integriertes SSH-Terminal.
 
-**Autor:** Elzershark · **Stand:** 1.2.39
+**Autor:** Elzershark · **Stand:** 1.2.40
 
 ---
 
@@ -16,13 +16,13 @@ Image-/Neuinstallation und ein integriertes SSH-Terminal.
 
 Kein .NET nötig — ZIP entpacken und `ioBroker Studio.exe` starten.
 
-**[ioBroker-Studio-1.2.39-Windows-x64.zip herunterladen](https://github.com/erforschtbot-cmyk/iobroker-studio/raw/main/download/ioBroker-Studio-1.2.39-Windows-x64.zip)**
+**[ioBroker-Studio-1.2.40-Windows-x64.zip herunterladen](https://github.com/erforschtbot-cmyk/iobroker-studio/raw/main/download/ioBroker-Studio-1.2.40-Windows-x64.zip)**
 (45,8 MB, self-contained Windows x64)
 
-SHA-256: `b15de2ae62ffe4dc2aa99a22ff30c3e9e70fea574f3676bb95d027410bf37fb7`
+SHA-256: `b18b5f655f83d8a1c15e816f43015fba7922358dd98621f2259185488e2c79ee`
 (siehe auch `download/SHA256SUMS.txt`)
 
-Release-Seite: <https://github.com/erforschtbot-cmyk/iobroker-studio/releases/tag/v1.2.39>
+**Neu in 1.2.40:** Scheitert `iob upgrade self`, meldet Studio den Fehler und setzt die Reparatur ohne npm-Fallback fort. Der reguläre Neustart bleibt unverändert.
 
 ---
 

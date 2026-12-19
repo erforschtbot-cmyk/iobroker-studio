@@ -1,4 +1,4 @@
-d72a6bcff35b5ff3671066c9c949a279cd183a64bdf7805214679bb16cf05111  ./.gitignore
+f6d403d12c3ca75f3ed08e187064bb50e082ccab22a653d2e498294b8321ea2d  ./.gitignore
 e4bd146b7e6edbfcb6092d8acd44ce3b92d0fd38ed74fcdb38a1ec0a9561195d  ./Next/IoBrokerTool/App.axaml
 406658ae94fbfcb813672281533c4ec26694f980b98fd23bcd95e5b5032204cf  ./Next/IoBrokerTool/App.axaml.cs
 adadb0c3c946a70183242e49ce154b35eb7136b87afe537da8d9d1275ee09427  ./Next/IoBrokerTool/Assets/AppIcon.ico
@@ -12,7 +12,7 @@ b8a63e45f763572a0b7196ecc992232cafa31e784ff97b37f7b7914a7da4a47f  ./Next/IoBroke
 101bcd7bda67059fb7b54280309f8c43f4349d350f1e2900c666b88c23b85a34  ./Next/IoBrokerTool/Dialogs/PasswordPromptDialog.cs
 596fb583b5f77233a8fec81d099b73a4dd314b20cbb6a8e134f10a9be38ee63e  ./Next/IoBrokerTool/Dialogs/RepairOptionsDialog.cs
 02a1901e23571f4f16337108d5b57f022ace768d68cb0cd26438ff6871b056bc  ./Next/IoBrokerTool/Dialogs/RestoreChoiceDialog.cs
-a29c13a91b622782a0a95e09d0004f9f5b02e28de5c34dee671c1dd1f572875a  ./Next/IoBrokerTool/IoBrokerTool.csproj
+e5b98363569582167db2f73d9853dea7a51e4b0bf38a4b2a31b8e550859af408  ./Next/IoBrokerTool/IoBrokerTool.csproj
 c46d3077075c5cb7d86adcab770ad641911e55b1bd142290f94a086975862b69  ./Next/IoBrokerTool/MainWindow.axaml
 4deedddff35d444bb0e0fdec78e108a060b6e76cebcb6a7003f20cc93bc85f49  ./Next/IoBrokerTool/MainWindow.axaml.cs
 a232b3bf1a46492f9a94e1abc94fbd8be24dae7c5a77fbcc53f98cc7d701b1cd  ./Next/IoBrokerTool/Models/AppSettings.cs
@@ -25,8 +25,8 @@ e37030ee7b4dc09777be0c699bf3610bb2c2345ca0689b735ad385b4d044ca80  ./Next/IoBroke
 18171890dbe57e7a895031695e3b13f2459b19afa0239e5abf3bd4fbd1e443f2  ./Next/IoBrokerTool/app.manifest
 5d0af12220fc0f95fb232c2e4bbb120ed7e914fdbb14de24ebcd85e818d46c71  ./Next/IoBrokerTool/packages.lock.json
 d98b4a1221cbd68fe418b977e4437fda245ba4c6424dbdc7e4020a462df7367a  ./Next/Legacy-start.bat
-35d8cf614ae9d5c3c969e93af1b57076ef1b6e46bae4da6a82fffa32ec91f35a  ./Next/README-Release.txt
-173c95a27f8b056514082f214671a01ea3af54d82902b1aad07e17c552a67b00  ./Next/README-Windows.txt
+5090f241ee7a49a05d1a2ab264b060408cd7cc4b35b902860ff9ebf8c4e53a80  ./Next/README-Release.txt
+0df63020da887e6e72dfd06669c10bd9d8b89b8fdb551cfc0001e4781ea91b66  ./Next/README-Windows.txt
 5c68aa254da53dfa040b87a8eed32f337c79e9f62c1662635d5f3492fb2734a8  ./Next/THIRD-PARTY-NOTICES.txt
 1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b  ./Programm/.gitattributes
 605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad  ./Programm/LICENSE
@@ -37,7 +37,7 @@ f6f6ea74230ca9495d6b008321890ccf8cdfc99190b06c401f012c54121566e2  ./Programm/Pro
 b42964cc24a620653fae6b1029c98cfe6edeb7e0abdeeffb917743244d398ab5  ./Programm/Programm/checkpoint-restore.txt
 80dd00fcfae70b52839fe9638711b9c988ed029334c158e9f4f6ea0157be5ade  ./Programm/Programm/error-diagnostics.txt
 ecfeaa49d53c7318ba7ab90c6ed7538d030718cc5995a1659becee701ce5d7ff  ./Programm/Programm/iobroker-install.txt
-33aad3e659ad16f75f92d3f61fed94aa9c6f74c5a88fbe04dacfb901f63d4078  ./Programm/Programm/repair.txt
+8b0412a28994a3576d8404b99c9970ed4d372ae680a58600de61429967a5a943  ./Programm/Programm/repair.txt
 2b08066063eebb4b9450e196977a9fffb6138bcf6456e3206f199c1b504715b7  ./Programm/Repl.bat
 32c32d1f52803b24f55acbcc402b1c1334368593a79d7fae0c1d15046ed25b2a  ./Programm/aendern.bat
 be45fabf721b0e2508f5925e7e61592895bf42d2110a45b86df54efde51b1198  ./Programm/backup-menu.bat
@@ -50,7 +50,7 @@ db0e2591ec85da676adb2a884c5dd0aef90eedf44cb0b1be877b26dac96e86aa  ./Programm/rep
 ac9f7bb0b2700f48e84570cb32500f83a9216403b5425416d8add69f629b0613  ./Programm/restart.bat
 b194a109cfe03d7f2c8343065c0035de5aa57379c20c0e83265b5a30c018c94d  ./Programm/setzen.bat
 62aba1bf3e30df56ffc441b47060b2c272c3922ab875d0e699210d2cfc5d0f32  ./Programm/wlan.bat
-d25e25da40c328e7009a7234357c4985fc38ec2ea929f9765aa02118e67d9f59  ./README.md
+5110afb453d83a1d6afba78e189e0d64d84d535433bb6b3b7d0f39e3ce9f4c6b  ./README.md
 26a7af1376da52de41c37af3c86c322bd3861cc01343705b8587ad6428eff755  ./docs/01-installation.md
 370f521652d57430c7a77918a271eec02d15e629b49dfb95ee4fd1e9e060fa96  ./docs/02-build.md
 4c1b5a1d44d11718cb7c3005acd1f5a18dcd851c4d5a3ee834f222490e326aaf  ./docs/03-struktur.md

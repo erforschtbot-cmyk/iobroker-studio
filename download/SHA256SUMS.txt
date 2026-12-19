@@ -1,1 +1,1 @@
-b15de2ae62ffe4dc2aa99a22ff30c3e9e70fea574f3676bb95d027410bf37fb7  download/ioBroker-Studio-1.2.39-Windows-x64.zip
+b18b5f655f83d8a1c15e816f43015fba7922358dd98621f2259185488e2c79ee  download/ioBroker-Studio-1.2.40-Windows-x64.zip

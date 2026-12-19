@@ -550,9 +550,8 @@ upgrade_controller() {
         return 0
     fi
 
-    warn "ioBroker-Selbstupgrade ging nicht; npm-Fallback fuer den JS-Controller."
-    have npm || return 127
-    as_iobroker_user npm install --omit=dev --no-audit --no-fund iobroker.js-controller@latest
+    warn "JS-Controller-Update fehlgeschlagen. Kein npm-Fallback, damit der eingestellte Update-Kanal erhalten bleibt. Die Reparatur wird fortgesetzt."
+    return 1
 }
 
 rebuild_native_modules() {
