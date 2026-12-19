@@ -497,7 +497,6 @@ public partial class MainWindow : Window
                 $"export STUDIO_REPAIR_CONTROLLER={(options.UpdateController ? 1 : 0)}\n" +
                 $"export STUDIO_REPAIR_NATIVE={(options.RebuildNativeModules ? 1 : 0)}\n" +
                 $"export STUDIO_REPAIR_ADAPTERS={(options.UpdateAdapters ? 1 : 0)}\n" +
-                $"export STUDIO_REPAIR_BOOTTARGET={(options.SetServerBootTarget ? 1 : 0)}\n" +
                 $"export STUDIO_REPAIR_OSUPDATES={(options.UpdateSystemPackages ? 1 : 0)}\n" +
                 ScriptResources.Load("repair.sh");
             var exitCode = await _ssh.ExecuteScriptAsync(

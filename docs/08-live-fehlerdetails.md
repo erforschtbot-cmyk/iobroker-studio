@@ -90,10 +90,8 @@ Antwort des Anwenders missverstanden wird. Das sudo-Passwort ist zu diesem
 Zeitpunkt bereits über `detect_root_access` freigeschaltet (Zeitstempel-Cache
 von sudo), der Fixer braucht also keine Eingabe mehr.
 
-Bewusste Entscheidungen trifft der Anwender stattdessen in den Reparaturstufen:
+Die Aktualisierung der Systempakete ist optional:
 
-* **Boot-Ziel auf Serverbetrieb** – prüft `systemctl get-default` und setzt
-  `multi-user.target` nur, wenn derzeit `graphical.target` aktiv ist.
 * **Systempakete aktualisieren** – `apt-get update` plus `apt-get -y upgrade`
   (bzw. die Entsprechung von dnf/yum/zypper/pacman/apk), ohne `dist-upgrade`,
   damit kein Distributionswechsel und keine automatische Deinstallation
@@ -101,7 +99,5 @@ Bewusste Entscheidungen trifft der Anwender stattdessen in den Reparaturstufen:
   `DEBIAN_FRONTEND=noninteractive`, `NEEDRESTART_MODE=a` und
   `--force-confdef/--force-confold` unterdrückt.
 
-Beide Stufen sind standardmäßig **abgewählt**, laufen aber im selben
-Reparaturfenster (ioBroker ist dann gestoppt) und melden ihr Ergebnis als
-normale Reparaturstufe. Ein Neustart des Linux-Systems ist danach ggf. nötig;
+Diese Stufe ist standardmäßig **abgewählt**. Ein Neustart des Linux-Systems ist danach ggf. nötig;
 das Skript sagt das am Ende an.

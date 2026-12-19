@@ -11,7 +11,6 @@ public sealed record RepairOptions(
     bool UpdateController,
     bool RebuildNativeModules,
     bool UpdateAdapters,
-    bool SetServerBootTarget,
     bool UpdateSystemPackages)
 {
     public IEnumerable<string> SelectedLabels()
@@ -21,7 +20,6 @@ public sealed record RepairOptions(
         if (UpdateController) yield return "JS-Controller aktualisieren";
         if (RebuildNativeModules) yield return "Native Module neu bauen";
         if (UpdateAdapters) yield return "Adapter aktualisieren";
-        if (SetServerBootTarget) yield return "Boot-Ziel auf Serverbetrieb";
         if (UpdateSystemPackages) yield return "Systempakete aktualisieren";
     }
 }
@@ -33,7 +31,6 @@ public sealed class RepairOptionsDialog : Window
     private readonly CheckBox _updateController;
     private readonly CheckBox _rebuildNativeModules;
     private readonly CheckBox _updateAdapters;
-    private readonly CheckBox _serverBootTarget;
     private readonly CheckBox _systemPackages;
     private readonly TextBlock _validation;
 
@@ -61,11 +58,6 @@ public sealed class RepairOptionsDialog : Window
         _updateAdapters = CreateOption(
             "Adapter aktualisieren",
             "Repository aktualisieren und verfügbare Adapterupdates installieren.");
-        _serverBootTarget = CreateOption(
-            "Boot-Ziel auf Serverbetrieb",
-            "Stellt multi-user.target ein, wenn das System mit grafischer Oberfläche startet. " +
-            "Wirkt erst beim nächsten Neustart des Linux-Systems.");
-        _serverBootTarget.IsChecked = false;
         _systemPackages = CreateOption(
             "Systempakete aktualisieren",
             "Führt das reguläre Paket-Update der Linux-Distribution aus (ohne Distributionswechsel). " +
@@ -104,8 +96,8 @@ public sealed class RepairOptionsDialog : Window
                 new TextBlock
                 {
                     Text = "Alle ioBroker-Stufen sind vorausgewählt und entsprechen dem vollständigen bisherigen Reparaturlauf. " +
-                           "Nicht benötigte Stufen kannst du abwählen. Die beiden letzten Stufen betreffen " +
-                           "das Linux-System und sind deshalb standardmäßig abgewählt.",
+                           "Nicht benötigte Stufen kannst du abwählen. Die letzte Stufe betrifft " +
+                           "das Linux-System und ist deshalb standardmäßig abgewählt.",
                     TextWrapping = TextWrapping.Wrap,
                     Foreground = Brush.Parse("#B6C2D2"),
                     LineHeight = 22
@@ -115,7 +107,6 @@ public sealed class RepairOptionsDialog : Window
                 _updateController,
                 _rebuildNativeModules,
                 _updateAdapters,
-                _serverBootTarget,
                 _systemPackages,
                 _validation,
                 new TextBlock
@@ -157,7 +148,6 @@ public sealed class RepairOptionsDialog : Window
             _updateController.IsChecked == true,
             _rebuildNativeModules.IsChecked == true,
             _updateAdapters.IsChecked == true,
-            _serverBootTarget.IsChecked == true,
             _systemPackages.IsChecked == true);
         if (!result.SelectedLabels().Any())
         {

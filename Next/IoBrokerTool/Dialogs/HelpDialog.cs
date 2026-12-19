@@ -67,13 +67,9 @@ public sealed class HelpDialog : Window
                     "„Zusätzlich nach Windows herunterladen“ als Datei gespeichert."),
                 Section("6. Reparatur & Upgrade",
                     "Prüft die von ioBroker empfohlene Node.js-Version, Berechtigungen, JS-Controller, " +
-                    "native npm-Module und Adapter. Die einzelnen Schritte laufen möglichst weiter, " +
-                    "Nach dem Anklicken kannst du Basisreparatur, Node.js, JS-Controller, native Module " +
+                    "native npm-Module und Adapter. Nach dem Anklicken kannst du Basisreparatur, Node.js, JS-Controller, native Module " +
                     "und Adapter einzeln an- oder abwählen. Sind alle Haken gesetzt, läuft die vollständige Reparatur. " +
-                    "Zusätzlich stehen zwei Stufen für das Linux-System bereit: „Boot-Ziel auf Serverbetrieb“ " +
-                    "stellt multi-user.target ein, wenn der Rechner mit grafischer Oberfläche startet, und " +
-                    "„Systempakete aktualisieren“ führt das reguläre Paket-Update der Distribution aus. " +
-                    "Beide sind standardmäßig abgewählt und wirken erst beim nächsten Neustart. " +
+                    "„Systempakete aktualisieren“ ist standardmäßig abgewählt. Nach einem Paket-Update kann ein Neustart nötig sein. " +
                     "Rückfragen des offiziellen ioBroker-Fixers werden ohne Eingabe mit „Nein“ beantwortet, " +
                     "damit der Lauf nicht auf eine Tastatureingabe wartet. " +
                     "Die gewählten Schritte laufen möglichst weiter, auch wenn eine Nebenstufe fehlschlägt. " +

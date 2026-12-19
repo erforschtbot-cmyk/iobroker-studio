@@ -424,57 +424,20 @@ official_fix() {
     # Benutzer laufen und bei Bedarf selbst sudo verwenden.
     #
     # Wichtig: stdin kommt aus /dev/null. Der Fixer stellt sonst interaktive
-    # Rueckfragen (Boot-Ziel graphical.target -> multi-user.target, Benutzer-
+    # Rueckfragen (Benutzer-
     # konto, Zeitzone) im klassischen Modus per "read -n 1". In der Studio-
     # Oberflaeche gibt es dafuer keine Eingabezeile, der Lauf wartete bis zum
     # Zeitlimit. Mit /dev/null endet jedes read sofort ohne Zeichen; jede
     # Ja/Nein-Frage gilt damit als "Nein" und der Fixer laeuft weiter.
-    # Bewusste Entscheidungen (Boot-Ziel, Paketupdates) trifft der Anwender
+    # Die Auswahl der Paketupdates trifft der Anwender
     # stattdessen in den Studio-Optionen; das Passwort fuer sudo wurde bereits
     # oben in detect_root_access freigeschaltet und ist zwischengespeichert.
     warn "Rueckfragen des offiziellen Fixers werden ohne Eingabe mit 'Nein' beantwortet."
-    warn "Boot-Ziel und Systempakete steuerst du ueber die Studio-Optionen."
     bash "$fix_script" </dev/null 2>&1 | tee "$fix_output"
     result=${PIPESTATUS[0]}
 
     rm -f "$fix_script" "$fix_output"
     return "$result"
-}
-
-boot_target_state() {
-    if ! have systemctl; then
-        printf 'ohne systemd'
-        return
-    fi
-    systemctl get-default 2>/dev/null || printf 'unbekannt'
-}
-
-repair_boot_target() {
-    local current
-    current="$(boot_target_state)"
-    printf 'Aktuelles Standard-Boot-Ziel: %s\n' "$current"
-    case "$current" in
-    multi-user.target)
-        ok "System startet bereits ohne grafische Oberflaeche (Serverbetrieb)."
-        return 0
-        ;;
-    graphical.target) ;;
-    *)
-        warn "Standard-Boot-Ziel ist nicht eindeutig ermittelbar ($current); es bleibt unveraendert."
-        return 0
-        ;;
-    esac
-
-    if [ "$ROOT_MODE" = none ]; then
-        warn "Ohne Administratorrechte wird das Boot-Ziel nicht umgestellt."
-        return 1
-    fi
-    if ! as_root systemctl set-default multi-user.target; then
-        return 1
-    fi
-    ok "Neues Standard-Boot-Ziel: $(boot_target_state)"
-    warn "Die Umstellung wirkt erst beim naechsten Neustart des Linux-Systems."
-    return 0
 }
 
 os_updates() {
@@ -732,15 +695,6 @@ repair_steps() {
         progress 87 "Adapter-Aktualisierung abgewählt"
         warn "Adapter-Aktualisierung wurde abgewählt."
     fi
-    if selected "$STUDIO_REPAIR_BOOTTARGET"; then
-        progress 88 "Prüfe Standard-Boot-Ziel …"
-        run_step "Boot-Ziel auf Serverbetrieb umstellen" repair_boot_target || true
-    else
-        if [ "$(boot_target_state)" = graphical.target ]; then
-            warn "System startet in graphical.target (mit Desktop). Bei einem reinen Server"
-            warn "laesst sich das ueber die Reparaturstufe 'Boot-Ziel auf Serverbetrieb' umstellen."
-        fi
-    fi
     if selected "$STUDIO_REPAIR_OSUPDATES"; then
         progress 89 "Aktualisiere Systempakete …"
         run_step "Systempakete aktualisieren" os_updates || true
@@ -753,11 +707,15 @@ repair_steps() {
 headline "ioBroker Tool - universelle Reparatur"
 printf 'Best-Effort-Reparatur ohne Backup und ohne Loeschen von ioBroker-Daten.\n'
 printf 'Protokoll: %s\n' "$LOG_FILE"
-printf 'Auswahl: Basis=%s | Node.js=%s | JS-Controller=%s | Native Module=%s | Adapter=%s | Boot-Ziel=%s | Systempakete=%s\n' \
+printf 'Auswahl: Basis=%s | Node.js=%s | JS-Controller=%s | Native Module=%s | Adapter=%s | Systempakete=%s\n' \
     "$STUDIO_REPAIR_BASE" "$STUDIO_REPAIR_NODE" "$STUDIO_REPAIR_CONTROLLER" \
     "$STUDIO_REPAIR_NATIVE" "$STUDIO_REPAIR_ADAPTERS" \
-    "$STUDIO_REPAIR_BOOTTARGET" "$STUDIO_REPAIR_OSUPDATES"
+    "$STUDIO_REPAIR_OSUPDATES"
 
+# Frühere Aufrufer können die entfernte Option noch mitsenden.
+if selected "$STUDIO_REPAIR_BOOTTARGET"; then
+    warn "Die frühere Startmodus-Option wird ignoriert. Der Linux-Startmodus bleibt unverändert."
+fi
 progress 2 "Prüfe Administratorrechte …"
 detect_root_access
 progress 5 "Suche ioBroker-Installation …"
@@ -767,9 +725,9 @@ detect_iobroker
 # dass sudo/root fehlt. Der offizielle Fixer und Node-Updater verwenden selbst
 # sudo; deshalb wird deren benoetigte Rechteerhoehung hier verbindlich getestet.
 if { selected "$STUDIO_REPAIR_BASE" || selected "$STUDIO_REPAIR_NODE" ||
-     selected "$STUDIO_REPAIR_BOOTTARGET" || selected "$STUDIO_REPAIR_OSUPDATES"; } &&
+     selected "$STUDIO_REPAIR_OSUPDATES"; } &&
    [ "$ROOT_MODE" = none ]; then
-    echo "FEHLER: Die gewaehlte Basis-/Node-/Boot-Ziel-/Paket-Reparatur benoetigt funktionierendes root, sudo oder doas."
+    echo "FEHLER: Die gewaehlte Basis-/Node-/Paket-Reparatur benoetigt funktionierendes root, sudo oder doas."
     echo "FEHLER: sudo/doas fehlt, ist nicht erlaubt oder das Passwort wurde abgelehnt."
     echo "HINWEIS: ioBroker wurde nicht gestoppt und keine Reparatur begonnen."
     exit 30

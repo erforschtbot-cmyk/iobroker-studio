@@ -8,7 +8,7 @@ Professionelles Windows-Desktop-Werkzeug zur Wartung entfernter ioBroker-Install
 über SSH: Backup/Restore, Checkpoints, Reparatur/Upgrade, Systemdiagnose,
 Image-/Neuinstallation und ein integriertes SSH-Terminal.
 
-**Autor:** Elzershark · **Stand:** 1.2.41
+**Autor:** Elzershark · **Stand:** 1.2.42
 
 ---
 
@@ -16,13 +16,13 @@ Image-/Neuinstallation und ein integriertes SSH-Terminal.
 
 Kein .NET nötig — ZIP entpacken und `ioBroker Studio.exe` starten.
 
-**[ioBroker-Studio-1.2.41-Windows-x64.zip herunterladen](https://github.com/erforschtbot-cmyk/iobroker-studio/raw/main/download/ioBroker-Studio-1.2.41-Windows-x64.zip)**
+**[ioBroker-Studio-1.2.42-Windows-x64.zip herunterladen](https://github.com/erforschtbot-cmyk/iobroker-studio/raw/main/download/ioBroker-Studio-1.2.42-Windows-x64.zip)**
 (45,9 MB, self-contained Windows x64)
 
-SHA-256: `f1dfbef8033654831a39eb956511df5985adc698b36c88ec14e4d46e1cdf0131`
+SHA-256: `0e9dbbedc25fa1b9080740477c601823453bc494504aff0c7969de18003ec2b9`
 (siehe auch `download/SHA256SUMS.txt`)
 
-**Neu in 1.2.41:** Studio prüft den lokalen Status, wartet beim Start und überspringt weitere Reparaturen bei unbestätigtem Stillstand. Kein Adapter-Upgrade nach Repository-Fehler, kein automatisches `autoremove --purge`. SSH.NET wurde auf 2026.0.1 aktualisiert. Der Controller bleibt ohne npm-Fallback.
+**Neu in 1.2.42:** Die Reparatur bietet keine Umstellung des Linux-Startmodus mehr an. Das optionale Systempaket-Update bleibt verfügbar.
 
 
 ---
