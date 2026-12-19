@@ -29,6 +29,21 @@ Version 1.2.41 aktualisiert SSH.NET von 2025.1.0 auf 2026.0.1. Die früheren NU1
   Kommandozeilenparameter an `plink.exe`/`pscp.exe`; das ist eine bekannte Schwäche der
   alten Variante, die von der neuen Anwendung (SSH.NET) nicht mehr genutzt wird.
 
+## Studio-Updates ab 1.2.43
+
+Beim Start und bei manueller Suche fragt die Windows-App über HTTPS die öffentliche
+GitHub-API (`releases/latest`) ab. GitHub erhält dabei u. a. IP-Adresse und User-Agent,
+keine SSH-Profile oder Zugangsdaten. Offline bleibt Studio nutzbar. Es gibt keine
+automatische Installation. Nur nach Bestätigung wird das ZIP vom festen Repository
+über `raw.githubusercontent.com` und den exakten Versionstag geladen. Der SHA-256-Wert
+im Release schützt vor Übertragungsfehlern, nicht vor einem kompromittierten
+GitHub-Konto. Er ist keine unabhängige digitale Signatur.
+
+Nur die EXE und drei native DLLs werden ersetzt. Der Helfer wartet auf das Ende der
+alten Instanz. Bei einem Fehler beim Austausch oder wenn der neue Prozess vor dem
+Öffnen des Fensters endet, versucht er, die bisherigen Dateien wiederherzustellen.
+Bei einem Stromausfall oder blockierten Dateien ggf. ein frisches ZIP entpacken.
+
 ## Scannen
 
 ```bash

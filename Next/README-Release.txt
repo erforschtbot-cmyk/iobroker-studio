@@ -1,5 +1,15 @@
-ioBroker Studio 1.2.42
+ioBroker Studio 1.2.43
 ===================
+
+Studio-Updates
+--------------
+Beim Start sucht Studio auf GitHub nach einer neuen stabilen Version.
+Neben der Hilfe kannst du die Suche wiederholen oder ein Update bestätigen.
+Schließe weitere Studio-Fenster und beende laufende Terminalarbeiten vorher.
+Die Installation benötigt einen beschreibbaren Ordner und den ursprünglichen
+EXE-Namen. Nur Studio wird aktualisiert, nicht dein ioBroker-Server.
+Bei Problemen: aktuelles ZIP in einen neuen Ordner entpacken und starten.
+
 
 Start
 -----

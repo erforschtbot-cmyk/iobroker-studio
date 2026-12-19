@@ -8,7 +8,7 @@ Professionelles Windows-Desktop-Werkzeug zur Wartung entfernter ioBroker-Install
 über SSH: Backup/Restore, Checkpoints, Reparatur/Upgrade, Systemdiagnose,
 Image-/Neuinstallation und ein integriertes SSH-Terminal.
 
-**Autor:** Elzershark · **Stand:** 1.2.42
+**Autor:** Elzershark · **Stand:** 1.2.43
 
 ---
 
@@ -16,13 +16,15 @@ Image-/Neuinstallation und ein integriertes SSH-Terminal.
 
 Kein .NET nötig — ZIP entpacken und `ioBroker Studio.exe` starten.
 
-**[ioBroker-Studio-1.2.42-Windows-x64.zip herunterladen](https://github.com/erforschtbot-cmyk/iobroker-studio/raw/main/download/ioBroker-Studio-1.2.42-Windows-x64.zip)**
+**[ioBroker-Studio-1.2.43-Windows-x64.zip herunterladen](https://github.com/erforschtbot-cmyk/iobroker-studio/raw/main/download/ioBroker-Studio-1.2.43-Windows-x64.zip)**
 (45,9 MB, self-contained Windows x64)
 
-SHA-256: `0e9dbbedc25fa1b9080740477c601823453bc494504aff0c7969de18003ec2b9`
+SHA-256: `8cfafc36c45adc1defb3dd441bfba6f51024182a14c380133196337f6a113db2`
 (siehe auch `download/SHA256SUMS.txt`)
 
-**Neu in 1.2.42:** Die Reparatur bietet keine Umstellung des Linux-Startmodus mehr an. Das optionale Systempaket-Update bleibt verfügbar.
+**Neu in 1.2.43: In-App-Updates für Windows.** Beim Start prüft Studio über GitHub, ob eine neuere stabile Version vorliegt. Neben der Hilfe kannst du auch manuell suchen. Erst nach Bestätigung lädt Studio das Paket, prüft SHA-256 und Programmversion, ersetzt die Programmdateien und startet neu. Einstellungen und Backups bleiben erhalten. Es wird kein Update auf dem ioBroker-Server ausgeführt.
+
+**Einmaliger Umstieg:** Bis einschließlich 1.2.42 bitte Studio schließen und das neue ZIP manuell in einen beschreibbaren Ordner entpacken. Den EXE-Namen beibehalten. Ab 1.2.43 werden künftige Updates direkt in Studio angeboten.
 
 
 ---

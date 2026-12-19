@@ -51,3 +51,11 @@ gebaut wird — dann kommen neue Archivversionen **neben** das alte hinzu.
 ## Nächster Schritt
 
 → [docs/07-sicherheit.md](07-sicherheit.md)
+
+
+## In-App-Update ab 1.2.43
+
+Stabiles Release `vX.Y.Z` mit `download/ioBroker-Studio-X.Y.Z-Windows-x64.zip`
+im getaggten Commit. Release-Text mit eigener Zeile „SHA-256: `…`“ (64 Hex-Zeichen).
+Nach Veröffentlichung `dotnet run --project tests/StudioUpdate -- --live X.Y.Z` prüfen.
+Der Updater erwartet die bisherigen vier Programmdateien unter `ioBroker Studio/`.

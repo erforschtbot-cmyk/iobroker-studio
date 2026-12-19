@@ -75,6 +75,10 @@ public sealed class HelpDialog : Window
                     "Die gewählten Schritte laufen möglichst weiter, auch wenn eine Nebenstufe fehlschlägt. " +
                     "Wirklich fehlgeschlagen ist die Reparatur " +
                     "erst, wenn ioBroker am Ende nicht mehr startet."),
+                Section("Studio aktualisieren",
+                    "Beim Start prüft Studio auf GitHub, ob eine neuere stabile Version vorliegt. Über „Nach Updates suchen“ kannst du die Prüfung wiederholen. " +
+                    "Erst nach deiner Bestätigung lädt Studio das Windows-Paket, prüft die SHA-256-Prüfsumme und startet neu. " +
+                    "Nutze einen beschreibbaren Ordner und schließe weitere Studio-Fenster. Das Update betrifft nur Studio, nicht den ioBroker-Server."),
                 Section("7. Integriertes Terminal",
                     "Nach „Verbinden“ wird die komplette Terminal-Karte automatisch mit dem Linux-System " +
                     "verbunden. Klicke in die schwarze Fläche und gib Befehle direkt ein. Farben, Cursor, " +

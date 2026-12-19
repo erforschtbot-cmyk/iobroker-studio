@@ -77,7 +77,19 @@ public partial class MainWindow : Window
             "Oben Zugangsdaten eintragen und „Verbinden“ wählen.\r\n");
         AppendLog("ioBroker Studio gestartet.");
         AppendLog("PuTTY steht als direkter Schnellzugriff bereit.");
-        Opened += (_, _) => FitWindowToWorkingArea();
+        Opened += async (_, _) =>
+        {
+            FitWindowToWorkingArea();
+            var args = Environment.GetCommandLineArgs();
+            if (args is [_, "--studio-updated", var folder, var pid])
+            {
+                AppendLog($"Update auf {productVersion} installiert.");
+                _ = StudioUpdate.Cleanup(folder, pid);
+            }
+            if (args is [_, "--studio-failed", _, _])
+                await ShowInfo("Update fehlgeschlagen", "Bitte alle weiteren Studio-Fenster schließen und erneut versuchen. Bei Bedarf die ZIP-Datei manuell entpacken.");
+            if (OperatingSystem.IsWindows()) await CheckStudioUpdate(false);
+        };
         Closing += (_, eventArgs) =>
         {
             if (_operationCancellation is not null)
