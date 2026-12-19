@@ -8,7 +8,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>ioBroker Studio</AssemblyName>
     <RootNamespace>IoBrokerTool</RootNamespace>
-    <Version>1.2.40</Version>
+    <Version>1.2.41</Version>
     <Authors>Elzershark</Authors>
     <Product>ioBroker Studio</Product>
     <Description>Professional desktop toolkit for ioBroker maintenance.</Description>
@@ -21,7 +21,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.1" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.1" />
     <PackageReference Include="AvaloniaTerminal" Version="1.0.0" />
-    <PackageReference Include="SSH.NET" Version="2025.1.0" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.10" />
   </ItemGroup>
 

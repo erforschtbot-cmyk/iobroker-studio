@@ -42,4 +42,3 @@ echo
 echo "==> Ergebnis in $OUT:"
 ls -la "$OUT"
 echo
-echo "Hinweis: Die NU1903-Warnungen zu SSH.NET sind erwartet (docs/07-sicherheit.md)."

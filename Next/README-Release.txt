@@ -1,4 +1,4 @@
-ioBroker Studio 1.2.40
+ioBroker Studio 1.2.41
 ===================
 
 Start

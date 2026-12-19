@@ -265,18 +265,18 @@ show_diagnostics() {
 }
 
 stop_iobroker() {
-    if run_iob stop; then
-        STOPPED=true
-        return 0
-    fi
-    if have systemctl && [ "$ROOT_MODE" != "none" ]; then
-        if as_root systemctl stop iobroker; then
-            STOPPED=true
-            return 0
+    if ! run_iob stop; then
+        if ! have systemctl || [ "$ROOT_MODE" = none ] || ! as_root systemctl stop iobroker; then
+            warn "ioBroker konnte nicht kontrolliert gestoppt werden."
+            return 1
         fi
     fi
-    warn "ioBroker konnte nicht kontrolliert gestoppt werden."
-    return 1
+    STOPPED=true
+    wait_for_state stopped 20
+}
+
+ensure_stopped() {
+    [ "$(controller_state)" = stopped ] || stop_iobroker
 }
 
 package_manager_node_fallback() {
@@ -382,7 +382,6 @@ repair_node() {
             installed_major="$(node -p 'Number(process.versions.node.split(".")[0])' 2>/dev/null || printf '0')"
             if [ "$installed_major" = "$TARGET_NODE_MAJOR" ]; then
                 ok "Node.js $TARGET_NODE_MAJOR wurde mit dem offiziellen ioBroker-Updater aktiviert."
-                stop_iobroker || true
                 return 0
             fi
             warn "Der ioBroker-Updater lief durch, aktiv ist aber weiterhin Node.js $installed_major."
@@ -499,7 +498,6 @@ os_updates() {
             -o Dpkg::Options::=--force-confold upgrade; then
             return 1
         fi
-        as_root apt-get -y autoremove --purge >/dev/null 2>&1 || true
         ok "Systempakete sind aktualisiert."
     elif have dnf; then
         progress 90 "Aktualisiere Systempakete …"
@@ -632,7 +630,10 @@ rebuild_native_modules() {
 }
 
 upgrade_adapters() {
-    run_iob update || record_issue "Adapter-Repository konnte nicht aktualisiert werden (iobroker update)."
+    if ! run_iob update; then
+        warn "Repository-Update fehlgeschlagen. Adapter-Upgrade wird übersprungen."
+        return 1
+    fi
     run_iob upgrade -y
 }
 
@@ -661,14 +662,92 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 
-is_iobroker_running() {
-    if have systemctl && systemctl is-active --quiet iobroker 2>/dev/null; then
-        return 0
+# Nur den lokalen Host bewerten, nie die Multihost-Zusammenfassung.
+controller_state() {
+    local output service=unknown
+    if have systemctl && [ "$(systemctl show -p LoadState --value iobroker 2>/dev/null)" = loaded ]; then
+        service="$(systemctl is-active iobroker 2>/dev/null || true)"
     fi
-    local status_output
-    status_output="$(run_iob status 2>&1 || true)"
-    printf '%s\n' "$status_output"
-    printf '%s\n' "$status_output" | grep -qiE 'is running|läuft|running on this host'
+    output="$(run_iob status 2>&1 || true)"
+    if grep -Eiq '^[[:space:]]*iobroker (is not running( on this host)?|läuft nicht)[.!]?[[:space:]]*$' <<<"$output"; then
+        case "$service" in active|activating|deactivating|reloading) echo unknown ;; *) echo stopped ;; esac
+    elif grep -Eiq '^[[:space:]]*iobroker (is running( on this host)?|läuft)[.!]?[[:space:]]*$' <<<"$output"; then
+        echo running
+    else
+        case "$service" in active) echo running ;; inactive|failed) echo stopped ;; *) echo unknown ;; esac
+    fi
+}
+
+wait_for_state() {
+    local target="$1" deadline=$((SECONDS + $2))
+    while :; do
+        [ "$(controller_state)" = "$target" ] && return 0
+        [ "$SECONDS" -lt "$deadline" ] || break
+        sleep 2
+    done
+    if [ "$target" = stopped ]; then
+        warn "Stillstand von ioBroker nicht bestätigt."
+    else
+        warn "Start von ioBroker nicht bestätigt. Bitte das Dienstprotokoll prüfen."
+    fi
+    return 1
+}
+
+repair_steps() {
+    run_step "ioBroker stoppen" stop_iobroker || return 1
+    if selected "$STUDIO_REPAIR_NODE"; then
+        progress 18 "Prüfe und aktualisiere Node.js …"
+        run_step "Node.js pruefen/aktualisieren" repair_node || true
+        run_step "Stillstand nach Node.js-Update prüfen" ensure_stopped || return 1
+    else
+        progress 28 "Node.js-Aktualisierung abgewählt"
+        warn "Node.js-Aktualisierung wurde abgewählt."
+    fi
+    if selected "$STUDIO_REPAIR_BASE"; then
+        progress 34 "Führe offiziellen ioBroker-Fixer aus …"
+        run_step "Offizielles ioBroker-Fix-Skript" official_fix || true
+        run_step "Stillstand nach dem offiziellen Fixer prüfen" ensure_stopped || return 1
+    else
+        progress 46 "Basisreparatur abgewählt"
+        warn "Offizieller Fixer wurde abgewählt."
+    fi
+    if selected "$STUDIO_REPAIR_CONTROLLER"; then
+        progress 52 "Repariere den JS-Controller …"
+        run_step "JS-Controller aktualisieren/reparieren" upgrade_controller || true
+    else
+        progress 62 "JS-Controller-Aktualisierung abgewählt"
+        warn "JS-Controller-Aktualisierung wurde abgewählt."
+    fi
+    if selected "$STUDIO_REPAIR_NATIVE"; then
+        progress 68 "Baue native npm-Module neu …"
+        run_step "Native npm-Module neu bauen" rebuild_native_modules || true
+    else
+        progress 76 "Native Module abgewählt"
+        warn "Neuaufbau nativer Module wurde abgewählt."
+    fi
+    if selected "$STUDIO_REPAIR_ADAPTERS"; then
+        progress 80 "Aktualisiere Adapter …"
+        run_step "Adapter-Repository und Adapter aktualisieren" upgrade_adapters || true
+    else
+        progress 87 "Adapter-Aktualisierung abgewählt"
+        warn "Adapter-Aktualisierung wurde abgewählt."
+    fi
+    if selected "$STUDIO_REPAIR_BOOTTARGET"; then
+        progress 88 "Prüfe Standard-Boot-Ziel …"
+        run_step "Boot-Ziel auf Serverbetrieb umstellen" repair_boot_target || true
+    else
+        if [ "$(boot_target_state)" = graphical.target ]; then
+            warn "System startet in graphical.target (mit Desktop). Bei einem reinen Server"
+            warn "laesst sich das ueber die Reparaturstufe 'Boot-Ziel auf Serverbetrieb' umstellen."
+        fi
+    fi
+    if selected "$STUDIO_REPAIR_OSUPDATES"; then
+        progress 89 "Aktualisiere Systempakete …"
+        run_step "Systempakete aktualisieren" os_updates || true
+    else
+        warn "Aktualisierung der Systempakete wurde abgewählt."
+    fi
+    return 0
 }
 
 headline "ioBroker Tool - universelle Reparatur"
@@ -698,74 +777,25 @@ fi
 progress 8 "Erstelle Systemdiagnose …"
 run_step "Systemdiagnose" show_diagnostics || true
 progress 12 "Stoppe ioBroker …"
-run_step "ioBroker stoppen" stop_iobroker || true
-if selected "$STUDIO_REPAIR_NODE"; then
-    progress 18 "Prüfe und aktualisiere Node.js …"
-    run_step "Node.js pruefen/aktualisieren" repair_node || true
-else
-    progress 28 "Node.js-Aktualisierung abgewählt"
-    warn "Node.js-Aktualisierung wurde abgewählt."
+if ! repair_steps; then
+    warn "Stillstand nicht bestätigt. Weitere Reparaturschritte werden übersprungen."
 fi
-if selected "$STUDIO_REPAIR_BASE"; then
-    progress 34 "Führe offiziellen ioBroker-Fixer aus …"
-    run_step "Offizielles ioBroker-Fix-Skript" official_fix || true
-else
-    progress 46 "Basisreparatur abgewählt"
-    warn "Offizieller Fixer wurde abgewählt."
-fi
-if selected "$STUDIO_REPAIR_CONTROLLER"; then
-    progress 52 "Repariere den JS-Controller …"
-    run_step "JS-Controller aktualisieren/reparieren" upgrade_controller || true
-else
-    progress 62 "JS-Controller-Aktualisierung abgewählt"
-    warn "JS-Controller-Aktualisierung wurde abgewählt."
-fi
-if selected "$STUDIO_REPAIR_NATIVE"; then
-    progress 68 "Baue native npm-Module neu …"
-    run_step "Native npm-Module neu bauen" rebuild_native_modules || true
-else
-    progress 76 "Native Module abgewählt"
-    warn "Neuaufbau nativer Module wurde abgewählt."
-fi
-if selected "$STUDIO_REPAIR_ADAPTERS"; then
-    progress 80 "Aktualisiere Adapter …"
-    run_step "Adapter-Repository und Adapter aktualisieren" upgrade_adapters || true
-else
-    progress 87 "Adapter-Aktualisierung abgewählt"
-    warn "Adapter-Aktualisierung wurde abgewählt."
-fi
-if selected "$STUDIO_REPAIR_BOOTTARGET"; then
-    progress 88 "Prüfe Standard-Boot-Ziel …"
-    run_step "Boot-Ziel auf Serverbetrieb umstellen" repair_boot_target || true
-else
-    if [ "$(boot_target_state)" = graphical.target ]; then
-        warn "System startet in graphical.target (mit Desktop). Bei einem reinen Server"
-        warn "laesst sich das ueber die Reparaturstufe 'Boot-Ziel auf Serverbetrieb' umstellen."
-    fi
-fi
-if selected "$STUDIO_REPAIR_OSUPDATES"; then
-    progress 89 "Aktualisiere Systempakete …"
-    run_step "Systempakete aktualisieren" os_updates || true
-else
-    warn "Aktualisierung der Systempakete wurde abgewählt."
-fi
-progress 94 "Offizielle ioBroker-Reparaturstufen abgeschlossen"
+progress 94 "Reparaturphase beendet"
 progress 96 "Starte ioBroker …"
 run_step "ioBroker starten" start_iobroker || true
 
 progress 98 "Führe Endkontrolle aus …"
 headline "Endkontrolle"
 show_diagnostics
-run_iob status || true
 IOBROKER_RUNNING=false
-if is_iobroker_running; then
+if wait_for_state running 60; then
     IOBROKER_RUNNING=true
 fi
 
 printf '\nAusgefuehrte Stufen: %s | Fehlgeschlagen: %s\n' "$STEPS" "$FAILURES"
 printf 'Vollstaendiges Protokoll: %s\n' "$LOG_FILE"
 if [ "$IOBROKER_RUNNING" != true ]; then
-    fail "ioBroker laeuft nach dem Reparaturversuch nicht."
+    fail "Der Betrieb von ioBroker konnte nach der Reparatur nicht bestätigt werden."
     print_failure_summary
     progress 100 "ioBroker konnte nicht gestartet werden"
     exit 20

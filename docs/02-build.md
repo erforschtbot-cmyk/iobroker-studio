@@ -66,11 +66,9 @@ benötigt. Für die Verteilung gehören sie mit in den Release-Ordner.
 
 Belegter Referenz-Build: [docs/08-build-nachweis.md](08-build-nachweis.md).
 
-## Warnung beim Restore ist erwartet
+## Paketprüfung
 
-NuGet meldet bei `SSH.NET 2025.1.0` zwei bekannte Sicherheitshinweise (NU1903). Das ist
-**erwartet** und wird nicht als Buildfehler gewertet — Details und Einordnung:
-[docs/07-sicherheit.md](07-sicherheit.md).
+Ab 1.2.41 ist SSH.NET 2026.0.1 im Lockfile festgelegt. Neue NuGet-Warnungen prüfen.
 
 ## Bauen unter Windows
 

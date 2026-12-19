@@ -13,22 +13,9 @@
 * **Keine Zugangsdaten im Repository.** Es liegen keine Schlüssel, Tokens oder
   Zugangsdaten in diesem Repo (siehe `scripts/secret-scan.sh`).
 
-## Bekannte Paket-Warnungen (erwartet)
+## SSH.NET
 
-NuGet meldet beim Restore von `SSH.NET 2025.1.0` zwei **bekannte** Sicherheitshinweise
-(NU1903):
-
-* `GHSA-q939-rpr3-3284`
-* `GHSA-mggc-4xg6-vcxf`
-
-Beide betreffen `SSH.NET` und sind der zum Release-Zeitpunkt aktuelle Stand des Pakets.
-Sie wurden beim Release 1.2.28 bewusst in Kauf genommen, weil ein Upgrade von `SSH.NET`
-eigene Tests der SFTP-/Skriptpfade erfordert. Ein Neuaufbau **muss** diese Warnungen
-erwarten; sie sind **kein** Buildfehler und ändern das Ergebnis nicht.
-
-> Empfehlung für eine künftige Version: `SSH.NET` aktualisieren, die betroffenen Pfade
-> (SFTP-Upload, Skriptausführung, Host-Key-Handling) gezielt testen und die Lock-Datei
-> neu erzeugen.
+Version 1.2.41 aktualisiert SSH.NET von 2025.1.0 auf 2026.0.1. Die früheren NU1903-Warnungen (GHSA-q939-rpr3-3284 und GHSA-mggc-4xg6-vcxf) traten beim Restore nicht mehr auf.
 
 ## Angriffsfläche
 
